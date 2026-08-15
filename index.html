@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALSAT COIN — Jeton Alyş-Satyş Merkezi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0e1016;
+    --panel:#161922;
+    --panel-2:#1d212c;
+    --line: rgba(230,224,208,0.12);
+    --gold:#d4af6a;
+    --gold-bright:#f0cf8e;
+    --cream:#ece7da;
+    --dim:#8b8f9c;
+    --green:#7fb88a;
+    --red:#c96a5a;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(212,175,106,0.10), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(212,175,106,0.06), transparent 55%),
+      var(--ink);
+    color:var(--cream);
+    font-family:'Manrope', sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  .display{font-family:'Fraunces', serif;}
+
+  .ticker-wrap{border-bottom:1px solid var(--line); background:var(--panel); overflow:hidden; white-space:nowrap; padding:9px 0;}
+  .ticker{display:inline-block; padding-left:100%; animation:scroll 28s linear infinite; font-size:13px; letter-spacing:0.02em; color:var(--dim);}
+  .ticker b{color:var(--gold-bright); font-weight:700;}
+  @keyframes scroll{0%{transform:translateX(0);}100%{transform:translateX(-100%);}}
+  @media (prefers-reduced-motion: reduce){.ticker{animation:none; padding-left:2%;}}
+
+  header{display:flex; align-items:center; justify-content:space-between; padding:26px 6vw; max-width:1180px; margin:0 auto; gap:16px; flex-wrap:wrap;}
+  .brand{display:flex; align-items:center; gap:12px;}
+  .coin-mark{width:38px; height:38px; border-radius:50%; background:radial-gradient(circle at 32% 28%, var(--gold-bright), var(--gold) 55%, #8a6a30 100%); display:flex; align-items:center; justify-content:center; font-family:'Fraunces', serif; font-weight:900; color:var(--ink); font-size:17px; box-shadow:0 0 0 1px rgba(212,175,106,0.35), 0 6px 18px rgba(212,175,106,0.15);}
+  .brand-name{font-family:'Fraunces', serif; font-weight:700; font-size:20px; letter-spacing:0.01em;}
+  .brand-name span{color:var(--gold-bright);}
+  .header-right{display:flex; align-items:center; gap:26px; flex-wrap:wrap;}
+  nav{display:flex;}
+  nav a{font-size:14px; color:var(--dim); margin-left:28px; transition:color .2s;}
+  nav a:hover{color:var(--cream);}
+
+  .lang-switch{display:flex; gap:4px; background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:3px;}
+  .lang-switch button{border:none; background:none; color:var(--dim); font-family:inherit; font-size:12px; font-weight:700; padding:6px 11px; border-radius:16px; cursor:pointer; transition:all .2s; letter-spacing:0.03em;}
+  .lang-switch button:hover{color:var(--cream);}
+  .lang-switch button.active{background:var(--gold); color:var(--ink);}
+
+  .hero{max-width:1180px; margin:0 auto; padding:64px 6vw 40px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;}
+  .eyebrow{font-size:12.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .eyebrow::before{content:''; width:22px; height:1px; background:var(--gold);}
+  h1{font-size:clamp(34px, 4.4vw, 58px); line-height:1.06; font-weight:700; letter-spacing:-0.01em;}
+  h1 em{font-style:italic; color:var(--gold-bright); font-weight:600;}
+  .lede{margin-top:22px; font-size:16.5px; line-height:1.7; color:var(--dim); max-width:46ch;}
+  .cta-row{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
+  .btn{padding:14px 26px; border-radius:3px; font-weight:700; font-size:14.5px; display:inline-flex; align-items:center; gap:10px; transition:all .2s ease; border:1px solid transparent;}
+  .btn-buy{background:var(--gold); color:var(--ink);}
+  .btn-buy:hover{background:var(--gold-bright); transform:translateY(-1px);}
+  .btn-sell{border-color:var(--line); color:var(--cream);}
+  .btn-sell:hover{border-color:var(--gold); color:var(--gold-bright);}
+
+  .hero-token{position:relative; aspect-ratio:1/1; max-width:340px; justify-self:center;}
+  .hero-token .ring{position:absolute; inset:0; border-radius:50%; border:1px dashed rgba(212,175,106,0.35); animation:spin 40s linear infinite;}
+  @media (prefers-reduced-motion: reduce){.hero-token .ring{animation:none;}}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .hero-token .coin{position:absolute; inset:14%; border-radius:50%; background:radial-gradient(circle at 34% 26%, var(--gold-bright), var(--gold) 45%, #7d5f2a 100%); box-shadow:0 0 0 1px rgba(212,175,106,0.4), inset 0 0 0 10px rgba(14,16,22,0.12), 0 30px 70px -20px rgba(212,175,106,0.35); display:flex; align-items:center; justify-content:center; font-family:'Fraunces', serif; font-weight:900; color:rgba(14,16,22,0.85); font-size:15px; letter-spacing:0.08em; text-align:center;}
+
+  section{max-width:1180px; margin:0 auto; padding:70px 6vw;}
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:34px; flex-wrap:wrap; gap:12px;}
+  .section-head h2{font-family:'Fraunces', serif; font-size:clamp(24px,2.6vw,32px); font-weight:600;}
+  .section-head p{color:var(--dim); font-size:14px;}
+
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:28px;}
+  .card .num{font-family:'Fraunces', serif; color:var(--gold); font-size:13px; letter-spacing:0.1em; margin-bottom:14px;}
+  .card h3{font-size:17px; margin-bottom:10px; font-weight:700;}
+  .card p{font-size:14px; color:var(--dim); line-height:1.65;}
+  .card a.link-out{display:inline-block; margin-top:16px; font-size:13.5px; color:var(--gold-bright); border-bottom:1px solid rgba(240,207,142,0.35);}
+
+  .announce-list{display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:6px; overflow:hidden;}
+  .announce-item{background:var(--panel); padding:22px 24px;}
+  .announce-item .meta{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;}
+  .announce-item .meta .tag{font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); border:1px solid rgba(212,175,106,0.35); padding:3px 9px; border-radius:20px;}
+  .announce-item .meta time{font-size:12px; color:var(--dim);}
+  .announce-item h4{font-size:16.5px; font-weight:700; margin-bottom:6px;}
+  .announce-item p{font-size:14px; color:var(--dim); line-height:1.6; white-space:pre-wrap;}
+  .empty-state{padding:40px 24px; text-align:center; color:var(--dim); font-size:14px; background:var(--panel); border:1px solid var(--line); border-radius:6px;}
+
+  .contact-band{background:var(--panel-2); border:1px solid var(--line); border-radius:8px; padding:38px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;}
+  .contact-band h3{font-family:'Fraunces', serif; font-size:22px; font-weight:600; margin-bottom:6px;}
+  .contact-band p{color:var(--dim); font-size:14px;}
+
+  footer{border-top:1px solid var(--line); padding:30px 6vw; max-width:1180px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;}
+  footer p{font-size:12.5px; color:var(--dim);}
+  .admin-trigger{font-size:12px; color:var(--dim); border-bottom:1px dotted var(--dim); cursor:pointer; background:none; border-top:none; border-left:none; border-right:none; font-family:inherit;}
+  .admin-trigger:hover{color:var(--gold-bright);}
+
+  .overlay{position:fixed; inset:0; background:rgba(9,10,14,0.72); backdrop-filter:blur(3px); display:none; align-items:center; justify-content:center; z-index:50; padding:20px;}
+  .overlay.open{display:flex;}
+  .modal{background:var(--panel); border:1px solid var(--line); border-radius:8px; width:100%; max-width:440px; padding:30px; position:relative;}
+  .modal h3{font-family:'Fraunces', serif; font-size:19px; margin-bottom:6px;}
+  .modal .sub{font-size:13px; color:var(--dim); margin-bottom:22px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block; font-size:12.5px; color:var(--dim); margin-bottom:7px; letter-spacing:0.02em;}
+  .field input, .field textarea{width:100%; background:var(--ink); border:1px solid var(--line); border-radius:4px; padding:11px 13px; color:var(--cream); font-family:inherit; font-size:14px;}
+  .field input:focus, .field textarea:focus{outline:none; border-color:var(--gold);}
+  .field textarea{resize:vertical; min-height:80px;}
+  .modal .row{display:flex; gap:10px; margin-top:22px;}
+  .modal .row button{flex:1; padding:12px; border-radius:4px; font-weight:700; font-size:14px; border:1px solid var(--line); background:none; color:var(--cream); cursor:pointer; transition:all .2s;}
+  .modal .row button.primary{background:var(--gold); color:var(--ink); border-color:var(--gold);}
+  .modal .row button.primary:hover{background:var(--gold-bright);}
+  .modal .row button:not(.primary):hover{border-color:var(--dim);}
+  .close-x{position:absolute; top:16px; right:18px; background:none; border:none; color:var(--dim); font-size:20px; cursor:pointer; line-height:1;}
+  .close-x:hover{color:var(--cream);}
+  .msg{font-size:13px; margin-top:4px; min-height:16px;}
+  .msg.err{color:var(--red);}
+  .msg.ok{color:var(--green);}
+  .setup-banner{max-width:1180px; margin:14px auto 0; padding:0 6vw;}
+  .setup-banner .box{background:#3a2a1f; border:1px solid #7a5a30; color:#f0cf8e; border-radius:6px; padding:14px 18px; font-size:13px; line-height:1.6;}
+
+  @media (max-width: 860px){
+    .hero{grid-template-columns:1fr; padding-top:40px;}
+    .hero-token{order:-1; max-width:220px;}
+    .grid-3{grid-template-columns:1fr;}
+    nav{display:none;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="ticker-wrap">
+    <div class="ticker" id="ticker-text"></div>
+  </div>
+
+  <div class="setup-banner" id="setup-banner" style="display:none;">
+    <div class="box">⚠️ Firebase konfigurasiýasy heniz ýazylmady. Aşakdaky "firebaseConfig" bölegine öz maglumatlaryňy ýapyşdyr, şonsuz duýurylar saklanmaz.</div>
+  </div>
+
+  <header>
+    <div class="brand">
+      <div class="coin-mark">A</div>
+      <div class="brand-name">ALSAT<span>COIN</span></div>
+    </div>
+    <div class="header-right">
+      <nav>
+        <a href="#nadip" data-i18n="nav_how">Nädip işleýär</a>
+        <a href="#duyurylar" data-i18n="nav_news">Duýurylar</a>
+        <a href="#habarlasmak" data-i18n="nav_contact">Habarlaşmak</a>
+      </nav>
+      <div class="lang-switch" id="lang-switch">
+        <button data-lang="tkm">TKM</button>
+        <button data-lang="tr">TR</button>
+        <button data-lang="ru">RU</button>
+        <button data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow" data-i18n="eyebrow">Premium jeton söwda merkezi</div>
+      <h1 data-i18n-html="hero_title">Jetonyňyzy <em>ynamly</em> alyň, ynamly satyň.</h1>
+      <p class="lede" data-i18n="hero_lede">ALSAT COIN — jeton alyş-satyş işini bir ýerden dolandyrýan platforma.</p>
+      <div class="cta-row">
+        <a class="btn btn-buy" href="https://tiktok.me/group/ZSVL6qP7P/" target="_blank" rel="noopener"><span data-i18n="btn_buy">Jeton almak</span> →</a>
+        <a class="btn btn-sell" href="https://tiktok.me/group/ZSVLMG2Rk/" target="_blank" rel="noopener"><span data-i18n="btn_sell">Jeton satmak</span> →</a>
+      </div>
+    </div>
+    <div class="hero-token">
+      <div class="ring"></div>
+      <div class="coin">ALSAT<br>COIN</div>
+    </div>
+  </div>
+
+  <section id="nadip">
+    <div class="section-head">
+      <h2 data-i18n="how_title">Nädip işleýär</h2>
+      <p data-i18n="how_sub">Üç ädimde başlaň</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="num">01</div>
+        <h3 data-i18n="step1_title">Toparyňyzy saýlaň</h3>
+        <p data-i18n="step1_body">Jeton almak isleýän bolsaňyz alyjy toparyna, satmak isleýän bolsaňyz satyjy toparyna goşulyň.</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3 data-i18n="step2_title">Duýurylary okaň</h3>
+        <p data-i18n="step2_body">Bahalar, şertler we täzelikler barada iň soňky maglumat şu sahypanyň Duýurylar bölüminde çap edilýär.</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3 data-i18n="step3_title">Telegram arkaly ylalaşyň</h3>
+        <p data-i18n="step3_body">Sorag-jogap we jikme-jik ylalaşyklar üçin göni Telegram kanalyndan habarlaşyň.</p>
+        <a class="link-out" href="https://t.me/hanvpn00" target="_blank" rel="noopener">@hanvpn00 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="duyurylar">
+    <div class="section-head">
+      <h2 data-i18n="news_title">Duýurylar</h2>
+      <p id="count-label"></p>
+    </div>
+    <div id="announce-list" class="announce-list"></div>
+  </section>
+
+  <section id="habarlasmak">
+    <div class="contact-band">
+      <div>
+        <h3 data-i18n="contact_title">Sowal barmy?</h3>
+        <p data-i18n="contact_body">Telegram kanalymyza ýazyň, size gysga wagtda jogap bereris.</p>
+      </div>
+      <a class="btn btn-buy" href="https://t.me/hanvpn00" target="_blank" rel="noopener"><span data-i18n="contact_btn">Telegrama ýaz</span> →</a>
+    </div>
+  </section>
+
+  <footer>
+    <p data-i18n="footer_rights">© 2026 ALSAT COIN. Ähli hukuklar goralan.</p>
+    <button class="admin-trigger" id="admin-open" data-i18n="admin_trigger">Duýuru goş</button>
+  </footer>
+
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <button class="close-x" id="modal-close">✕</button>
+
+      <div id="step-password">
+        <h3 data-i18n="modal_login_title">Dolandyryjy girişi</h3>
+        <p class="sub" data-i18n="modal_login_sub">Duýuru goşmak üçin şifri giriziň.</p>
+        <div class="field">
+          <label for="pwd" data-i18n="field_password">Şifr</label>
+          <input type="password" id="pwd" autocomplete="off">
+        </div>
+        <p class="msg err" id="pwd-msg"></p>
+        <div class="row">
+          <button id="pwd-cancel" data-i18n="btn_close">Ýapmak</button>
+          <button class="primary" id="pwd-submit" data-i18n="btn_enter">Girmek</button>
+        </div>
+      </div>
+
+      <div id="step-form" style="display:none;">
+        <h3 data-i18n="modal_new_title">Täze duýuru</h3>
+        <p class="sub" data-i18n="modal_new_sub">Bu duýuru ähli myhmanlara görkeziler.</p>
+        <div class="field">
+          <label for="a-title" data-i18n="field_title">Sözbaşy</label>
+          <input type="text" id="a-title">
+        </div>
+        <div class="field">
+          <label for="a-body" data-i18n="field_body">Duýurynyň teksti</label>
+          <textarea id="a-body"></textarea>
+        </div>
+        <p class="msg" id="form-msg"></p>
+        <div class="row">
+          <button id="form-cancel" data-i18n="btn_cancel">Ýatyr</button>
+          <button class="primary" id="form-submit" data-i18n="btn_publish">Çap et</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script type="module">
+/* =====================================================================
+   FIREBASE KONFIGURASIÝASY
+   Firebase Console -> Project settings -> Your apps -> Web app
+   ýerinden alan "firebaseConfig" obýektiňi aşakdaky ýere goý.
+   ===================================================================== */
+const firebaseConfig = {
+  apiKey: "PASTE_YOUR_API_KEY_HERE",
+  authDomain: "PASTE_YOUR_AUTH_DOMAIN_HERE",
+  projectId: "PASTE_YOUR_PROJECT_ID_HERE",
+  storageBucket: "PASTE_YOUR_STORAGE_BUCKET_HERE",
+  messagingSenderId: "PASTE_YOUR_SENDER_ID_HERE",
+  appId: "PASTE_YOUR_APP_ID_HERE"
+};
+/* ===================================================================== */
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const isConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("PASTE_");
+let db = null;
+if(isConfigured){
+  const app = initializeApp(firebaseConfig);
+  db = getFirestore(app);
+} else {
+  document.getElementById('setup-banner').style.display = 'block';
+}
+const ANNOUNCE_DOC = () => doc(db, "alsatcoin", "announcements");
+
+/* ================= I18N ================= */
+const I18N = {
+  tkm: {
+    nav_how:"Nädip işleýär", nav_news:"Duýurylar", nav_contact:"Habarlaşmak",
+    eyebrow:"Premium jeton söwda merkezi",
+    hero_title:"Jetonyňyzy <em>ynamly</em> alyň, ynamly satyň.",
+    hero_lede:"ALSAT COIN — jeton alyş-satyş işini bir ýerden dolandyrýan platforma. Almak isleseňiz alyjy toparyna, satmak isleseňiz satyjy toparyna goşulyň, ähli täzelikleri şu sahypadaky duýurylardan yzarlaň.",
+    btn_buy:"Jeton almak", btn_sell:"Jeton satmak",
+    how_title:"Nädip işleýär", how_sub:"Üç ädimde başlaň",
+    step1_title:"Toparyňyzy saýlaň", step1_body:"Jeton almak isleýän bolsaňyz alyjy toparyna, satmak isleýän bolsaňyz satyjy toparyna goşulyň.",
+    step2_title:"Duýurylary okaň", step2_body:"Bahalar, şertler we täzelikler barada iň soňky maglumat şu sahypanyň Duýurylar bölüminde çap edilýär.",
+    step3_title:"Telegram arkaly ylalaşyň", step3_body:"Sorag-jogap we jikme-jik ylalaşyklar üçin göni Telegram kanalyndan habarlaşyň.",
+    news_title:"Duýurylar",
+    contact_title:"Sowal barmy?", contact_body:"Telegram kanalymyza ýazyň, size gysga wagtda jogap bereris.", contact_btn:"Telegrama ýaz",
+    footer_rights:"© 2026 ALSAT COIN. Ähli hukuklar goralan.", admin_trigger:"Duýuru goş",
+    modal_login_title:"Dolandyryjy girişi", modal_login_sub:"Duýuru goşmak üçin şifri giriziň.",
+    field_password:"Şifr", btn_close:"Ýapmak", btn_enter:"Girmek",
+    modal_new_title:"Täze duýuru", modal_new_sub:"Bu duýuru ähli myhmanlara görkeziler.",
+    field_title:"Sözbaşy", field_body:"Duýurynyň teksti", btn_cancel:"Ýatyr", btn_publish:"Çap et",
+    ph_title:"Meselem: Täze bahalar güýje girdi", ph_body:"Jikme-jiklikleri şu ýere ýazyň…",
+    err_wrong_pwd:"Şifr nädogry. Gaýtadan synanyşyň.", err_empty:"Sözbaşy we tekst boş bolup bilmez.",
+    posting:"Ýerleşdirilýär…", posted:"Duýury çap edildi!", err_generic:"Näsazlyk ýüze çykdy, gaýtadan synanyşyň.",
+    err_no_config:"Sahypa heniz Firebase bilen baglanmady. Ilki konfigurasiýany goş.",
+    tag_news:"Duýury", empty_news:"Häzirlikçe duýury ýok. Ilkinji duýurynyň çap edilmegine garaşylýar.",
+    count_one:"duýury", count_many:"duýury",
+    ticker:"💰 ALSAT COIN — jeton söwdasy indi has ýeňil • ✅ Almak we satmak üçin ynamdar toparlar • 📢 Duýuruları yzarlaň • ✅ Telegram arkaly göni habarlaşyň •",
+    months:['Ýan','Few','Mart','Apr','Maý','Iýun','Iýul','Awg','Sen','Okt','Noý','Dek']
+  },
+  tr: {
+    nav_how:"Nasıl çalışır", nav_news:"Duyurular", nav_contact:"İletişim",
+    eyebrow:"Premium jeton alım-satım merkezi",
+    hero_title:"Jetonunuzu <em>güvenle</em> alın, güvenle satın.",
+    hero_lede:"ALSAT COIN — jeton alım-satım işini tek noktadan yöneten platform. Almak isterseniz alıcı grubuna, satmak isterseniz satıcı grubuna katılın; tüm gelişmeleri bu sayfadaki duyurulardan takip edin.",
+    btn_buy:"Jeton al", btn_sell:"Jeton sat",
+    how_title:"Nasıl çalışır", how_sub:"Üç adımda başlayın",
+    step1_title:"Grubunuzu seçin", step1_body:"Jeton almak istiyorsanız alıcı grubuna, satmak istiyorsanız satıcı grubuna katılın.",
+    step2_title:"Duyuruları okuyun", step2_body:"Fiyatlar, koşullar ve güncel gelişmeler bu sayfanın Duyurular bölümünde yayınlanır.",
+    step3_title:"Telegram üzerinden anlaşın", step3_body:"Sorularınız ve detaylı anlaşmalar için doğrudan Telegram kanalından iletişime geçin.",
+    news_title:"Duyurular",
+    contact_title:"Sorunuz mu var?", contact_body:"Telegram kanalımıza yazın, size kısa sürede dönüş yapalım.", contact_btn:"Telegram'a yaz",
+    footer_rights:"© 2026 ALSAT COIN. Tüm hakları saklıdır.", admin_trigger:"Duyuru ekle",
+    modal_login_title:"Yönetici girişi", modal_login_sub:"Duyuru eklemek için şifreyi girin.",
+    field_password:"Şifre", btn_close:"Kapat", btn_enter:"Giriş yap",
+    modal_new_title:"Yeni duyuru", modal_new_sub:"Bu duyuru tüm ziyaretçilere gösterilecek.",
+    field_title:"Başlık", field_body:"Duyuru metni", btn_cancel:"Vazgeç", btn_publish:"Yayınla",
+    ph_title:"Örnek: Yeni fiyatlar yürürlüğe girdi", ph_body:"Detayları buraya yazın…",
+    err_wrong_pwd:"Şifre yanlış. Tekrar deneyin.", err_empty:"Başlık ve metin boş olamaz.",
+    posting:"Yayınlanıyor…", posted:"Duyuru yayınlandı!", err_generic:"Bir hata oluştu, tekrar deneyin.",
+    err_no_config:"Site henüz Firebase'e bağlanmadı. Önce yapılandırmayı ekleyin.",
+    tag_news:"Duyuru", empty_news:"Henüz duyuru yok. İlk duyurunun yayınlanması bekleniyor.",
+    count_one:"duyuru", count_many:"duyuru",
+    ticker:"💰 ALSAT COIN — jeton alım satımı artık çok daha kolay • ✅ Alım ve satım için güvenilir gruplar • 📢 Duyuruları takip edin • ✅ Telegram üzerinden doğrudan iletişime geçin •",
+    months:['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara']
+  },
+  ru: {
+    nav_how:"Как это работает", nav_news:"Объявления", nav_contact:"Контакты",
+    eyebrow:"Премиальная площадка обмена токенами",
+    hero_title:"Покупайте и продавайте токены <em>с доверием</em>.",
+    hero_lede:"ALSAT COIN — платформа, объединяющая покупку и продажу токенов в одном месте. Хотите купить — вступайте в группу покупателей, хотите продать — в группу продавцов, а все новости следите здесь, в объявлениях.",
+    btn_buy:"Купить токен", btn_sell:"Продать токен",
+    how_title:"Как это работает", how_sub:"Начните за три шага",
+    step1_title:"Выберите группу", step1_body:"Если хотите купить токен — вступайте в группу покупателей, если продать — в группу продавцов.",
+    step2_title:"Читайте объявления", step2_body:"Актуальные цены, условия и новости публикуются в разделе «Объявления» на этой странице.",
+    step3_title:"Договаривайтесь в Telegram", step3_body:"По вопросам и деталям сделки обращайтесь напрямую в наш Telegram-канал.",
+    news_title:"Объявления",
+    contact_title:"Остались вопросы?", contact_body:"Напишите в наш Telegram-канал, мы ответим в кратчайшие сроки.", contact_btn:"Написать в Telegram",
+    footer_rights:"© 2026 ALSAT COIN. Все права защищены.", admin_trigger:"Добавить объявление",
+    modal_login_title:"Вход для администратора", modal_login_sub:"Введите пароль, чтобы добавить объявление.",
+    field_password:"Пароль", btn_close:"Закрыть", btn_enter:"Войти",
+    modal_new_title:"Новое объявление", modal_new_sub:"Это объявление увидят все посетители.",
+    field_title:"Заголовок", field_body:"Текст объявления", btn_cancel:"Отмена", btn_publish:"Опубликовать",
+    ph_title:"Например: Введены новые цены", ph_body:"Опишите детали здесь…",
+    err_wrong_pwd:"Неверный пароль. Попробуйте снова.", err_empty:"Заголовок и текст не могут быть пустыми.",
+    posting:"Публикация…", posted:"Объявление опубликовано!", err_generic:"Произошла ошибка, попробуйте снова.",
+    err_no_config:"Сайт ещё не подключён к Firebase. Сначала добавьте конфигурацию.",
+    tag_news:"Объявление", empty_news:"Пока нет объявлений. Ожидается первая публикация.",
+    count_one:"объявление", count_many:"объявлений",
+    ticker:"💰 ALSAT COIN — торговля токенами стала ещё проще • ✅ Надёжные группы для покупки и продажи • 📢 Следите за объявлениями • ✅ Пишите напрямую в Telegram •",
+    months:['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек']
+  },
+  en: {
+    nav_how:"How it works", nav_news:"Announcements", nav_contact:"Contact",
+    eyebrow:"Premium token trading hub",
+    hero_title:"Buy and sell your token <em>with confidence</em>.",
+    hero_lede:"ALSAT COIN brings token buying and selling together in one place. Join the buyers' group if you want to buy, the sellers' group if you want to sell, and follow every update in the announcements below.",
+    btn_buy:"Buy token", btn_sell:"Sell token",
+    how_title:"How it works", how_sub:"Get started in three steps",
+    step1_title:"Choose your group", step1_body:"Join the buyers' group if you want to buy a token, or the sellers' group if you want to sell.",
+    step2_title:"Read the announcements", step2_body:"Prices, terms and the latest updates are posted in the Announcements section of this page.",
+    step3_title:"Agree the details on Telegram", step3_body:"For questions and to finalize deals, reach out directly through our Telegram channel.",
+    news_title:"Announcements",
+    contact_title:"Have a question?", contact_body:"Message our Telegram channel and we'll get back to you shortly.", contact_btn:"Message on Telegram",
+    footer_rights:"© 2026 ALSAT COIN. All rights reserved.", admin_trigger:"Add announcement",
+    modal_login_title:"Admin login", modal_login_sub:"Enter the password to add an announcement.",
+    field_password:"Password", btn_close:"Close", btn_enter:"Enter",
+    modal_new_title:"New announcement", modal_new_sub:"This announcement will be shown to all visitors.",
+    field_title:"Title", field_body:"Announcement text", btn_cancel:"Cancel", btn_publish:"Publish",
+    ph_title:"e.g. New prices are now in effect", ph_body:"Write the details here…",
+    err_wrong_pwd:"Wrong password. Try again.", err_empty:"Title and text can't be empty.",
+    posting:"Publishing…", posted:"Announcement published!", err_generic:"Something went wrong, try again.",
+    err_no_config:"This site isn't connected to Firebase yet. Add the configuration first.",
+    tag_news:"Announcement", empty_news:"No announcements yet. The first one is on its way.",
+    count_one:"announcement", count_many:"announcements",
+    ticker:"💰 ALSAT COIN — token trading just got easier • ✅ Trusted groups for buying and selling • 📢 Follow the announcements • ✅ Reach out directly on Telegram •",
+    months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
+  }
+};
+
+let currentLang = 'tkm';
+let lastAnnouncements = [];
+
+function applyLanguage(lang){
+  currentLang = lang;
+  const dict = I18N[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(dict[key] !== undefined) el.textContent = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-html');
+    if(dict[key] !== undefined) el.innerHTML = dict[key];
+  });
+  document.getElementById('a-title').placeholder = dict.ph_title;
+  document.getElementById('a-body').placeholder = dict.ph_body;
+  document.getElementById('ticker-text').innerHTML = (dict.ticker + ' &nbsp;&nbsp; ').repeat(2);
+  document.documentElement.lang = lang === 'tkm' ? 'tk' : lang;
+  document.querySelectorAll('#lang-switch button').forEach(b=>{
+    b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+  });
+  renderAnnouncements(lastAnnouncements);
+}
+
+document.getElementById('lang-switch').addEventListener('click', (e)=>{
+  const btn = e.target.closest('button[data-lang]');
+  if(!btn) return;
+  applyLanguage(btn.getAttribute('data-lang'));
+});
+
+/* ================= ADMIN PASSWORD (hashed, not stored in plain text) ================= */
+const ADMIN_CODE_HASH = "3c1793a3";
+function simpleHash(str){
+  let hash = 5381;
+  for(let i=0; i<str.length; i++){
+    hash = ((hash << 5) + hash) + str.charCodeAt(i);
+    hash = hash & hash;
+  }
+  return (hash >>> 0).toString(16);
+}
+
+/* ================= UI WIRING ================= */
+const overlay = document.getElementById('overlay');
+const stepPassword = document.getElementById('step-password');
+const stepForm = document.getElementById('step-form');
+const pwdInput = document.getElementById('pwd');
+const pwdMsg = document.getElementById('pwd-msg');
+const formMsg = document.getElementById('form-msg');
+const listEl = document.getElementById('announce-list');
+const countLabel = document.getElementById('count-label');
+
+function openModal(){
+  overlay.classList.add('open');
+  stepPassword.style.display = 'block';
+  stepForm.style.display = 'none';
+  pwdInput.value = '';
+  pwdMsg.textContent = '';
+  setTimeout(()=>pwdInput.focus(), 50);
+}
+function closeModal(){ overlay.classList.remove('open'); }
+
+document.getElementById('admin-open').addEventListener('click', openModal);
+document.getElementById('modal-close').addEventListener('click', closeModal);
+document.getElementById('pwd-cancel').addEventListener('click', closeModal);
+document.getElementById('form-cancel').addEventListener('click', closeModal);
+overlay.addEventListener('click', (e)=>{ if(e.target === overlay) closeModal(); });
+
+document.getElementById('pwd-submit').addEventListener('click', checkPassword);
+pwdInput.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') checkPassword(); });
+
+function checkPassword(){
+  const entered = pwdInput.value.trim();
+  if(!entered) return;
+  pwdMsg.textContent = '';
+  if(simpleHash(entered) === ADMIN_CODE_HASH){
+    stepPassword.style.display = 'none';
+    stepForm.style.display = 'block';
+    document.getElementById('a-title').focus();
+  } else {
+    pwdMsg.textContent = I18N[currentLang].err_wrong_pwd;
+  }
+}
+
+document.getElementById('form-submit').addEventListener('click', submitAnnouncement);
+document.getElementById('a-body').addEventListener('keydown', (e)=>{
+  if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)) submitAnnouncement();
+});
+
+async function submitAnnouncement(){
+  const dict = I18N[currentLang];
+  if(!isConfigured){
+    formMsg.className = 'msg err';
+    formMsg.textContent = dict.err_no_config;
+    return;
+  }
+  const title = document.getElementById('a-title').value.trim();
+  const body = document.getElementById('a-body').value.trim();
+  if(!title || !body){
+    formMsg.className = 'msg err';
+    formMsg.textContent = dict.err_empty;
+    return;
+  }
+  formMsg.className = 'msg';
+  formMsg.textContent = dict.posting;
+  try{
+    const newItem = { id: Date.now().toString(), title, body, date: new Date().toISOString() };
+    const updated = [newItem, ...lastAnnouncements];
+    await setDoc(ANNOUNCE_DOC(), { items: updated });
+    formMsg.className = 'msg ok';
+    formMsg.textContent = dict.posted;
+    document.getElementById('a-title').value = '';
+    document.getElementById('a-body').value = '';
+    setTimeout(closeModal, 700);
+  } catch(err){
+    console.error(err);
+    formMsg.className = 'msg err';
+    formMsg.textContent = dict.err_generic;
+  }
+}
+
+function formatDate(iso){
+  const d = new Date(iso);
+  const months = I18N[currentLang].months;
+  return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+function renderAnnouncements(items){
+  const dict = I18N[currentLang];
+  lastAnnouncements = items || [];
+  if(!items || items.length === 0){
+    listEl.style.background = 'none';
+    listEl.style.border = 'none';
+    listEl.innerHTML = `<div class="empty-state">${dict.empty_news}</div>`;
+    countLabel.textContent = '0 ' + dict.count_many;
+    return;
+  }
+  listEl.style.background = 'var(--line)';
+  listEl.style.border = '1px solid var(--line)';
+  countLabel.textContent = items.length + ' ' + (items.length === 1 ? dict.count_one : dict.count_many);
+  listEl.innerHTML = items.map(it => `
+    <div class="announce-item">
+      <div class="meta">
+        <span class="tag">${dict.tag_news}</span>
+        <time>${formatDate(it.date)}</time>
+      </div>
+      <h4>${escapeHtml(it.title)}</h4>
+      <p>${escapeHtml(it.body)}</p>
+    </div>
+  `).join('');
+}
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+applyLanguage('tkm');
+
+if(isConfigured){
+  onSnapshot(ANNOUNCE_DOC(), (snap)=>{
+    const items = snap.exists() ? (snap.data().items || []) : [];
+    renderAnnouncements(items);
+  }, (err)=>{
+    console.error(err);
+    renderAnnouncements([]);
+  });
+} else {
+  renderAnnouncements([]);
+}
+</script>
+</body>
+</html>
